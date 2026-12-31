@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,10 +44,6 @@ body {
   justify-content: center;
   text-align: center;
   padding: 25px;
-}
-
-#mainWebsite {
-  display: none;
 }
 
 .lock-content {
@@ -410,55 +405,6 @@ footer span {
 
 <body>
 
-<!-- LOCK SCREEN -->
-<div id="lockScreen">
-  <div class="lock-content">
-
-    <div class="lock-heart">♡</div>
-
-    <div class="tag mt-4">
-      Something special is waiting
-    </div>
-
-    <h1 class="lock-title mt-4">
-      Dear Maisha,
-    </h1>
-
-    <p style="color:#958487;line-height:2;font-size:13px">
-      I've made something special for you.
-      But you'll have to wait just a little longer. ❤️
-    </p>
-
-    <div class="lock-timer">
-
-      <div class="lock-time">
-        <strong id="lockHours">00</strong>
-        <span>HOURS</span>
-      </div>
-
-      <div class="lock-time">
-        <strong id="lockMinutes">00</strong>
-        <span>MINUTES</span>
-      </div>
-
-      <div class="lock-time">
-        <strong id="lockSeconds">00</strong>
-        <span>SECONDS</span>
-      </div>
-
-    </div>
-
-    <p style="font-family:'Caveat';font-size:25px;color:#c87989">
-      Made with love, just for you.
-    </p>
-
-    <div class="tag mt-3">
-      Unlocking at 11:50 PM ♡
-    </div>
-
-  </div>
-</div>
-
 <!-- MAIN WEBSITE -->
 <div id="mainWebsite">
 
@@ -752,51 +698,6 @@ footer span {
 
 
 <script>
-
-// ===================================
-// 1. WEBSITE UNLOCK AT 11:50 PM
-// Bangladesh time (UTC+6)
-// ===================================
-
-function getBangladeshTime() {
-  return new Date(
-    new Date().toLocaleString("en-US", {
-      timeZone: "Asia/Dhaka"
-    })
-  );
-}
-
-function checkUnlock() {
-
-  const now = getBangladeshTime();
-
-  const unlockTime = new Date(now);
-  unlockTime.setHours(23, 50, 0, 0);
-
-  const remaining = unlockTime.getTime() - now.getTime();
-
-  if (remaining <= 0) {
-
-    document.getElementById("lockScreen").style.display = "none";
-
-    document.getElementById("mainWebsite").style.display = "block";
-
-    return;
-  }
-
-  document.getElementById("lockHours").textContent =
-    String(Math.floor(remaining / 3600000)).padStart(2, "0");
-
-  document.getElementById("lockMinutes").textContent =
-    String(Math.floor(remaining / 60000) % 60).padStart(2, "0");
-
-  document.getElementById("lockSeconds").textContent =
-    String(Math.floor(remaining / 1000) % 60).padStart(2, "0");
-}
-
-checkUnlock();
-setInterval(checkUnlock, 1000);
-
 
 // ===================================
 // 2. COX'S BAZAR COUNTDOWN
